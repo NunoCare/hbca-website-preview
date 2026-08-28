@@ -429,18 +429,10 @@
       });
       if (error) throw error;
 
-      // Ring Carmen's phone so she sees it without opening her inbox.
-      try {
-        await fetch(SUPABASE_URL + "/functions/v1/hbc-send-push", {
-          method: "POST",
-          headers: { "Content-Type": "application/json", "apikey": SUPABASE_KEY },
-          body: JSON.stringify({
-            title: "New enquiry",
-            body: name + (date ? " — " + date : "") + ". Tap to open Inquiries.",
-            url: "/?tab=inquiries"
-          })
-        });
-      } catch (pushErr) { /* the enquiry is saved either way */ }
+      // Carmen's phone is rung by hbc_notify_inquiry_insert, a trigger on the
+      // insert above. This page used to call the push function itself as well,
+      // which meant two notifications for every website enquiry. The trigger
+      // covers the app and the inbox scanner too, so it is the one place for it.
 
       form.reset();
       show("ok", "Thank you — your enquiry has reached Carmen. She’ll be in touch personally.");
