@@ -131,6 +131,28 @@
   .form-msg.ok { display:block; background:#E9F0E7; color:#41693F; }
   .form-msg.err { display:block; background:var(--blush); color:#9C5A5A; }
 
+  /* ---- consent + privacy notice ---- */
+  .consent { border-top:1px solid var(--line); margin:1.6rem 0 .4rem; padding-top:1.1rem; }
+  .consent .why { font-size:.8rem; line-height:1.6; color:var(--muted); margin:0 0 .8rem; }
+  .consent .why a { color:var(--gold); }
+  .consent label {
+    display:flex; align-items:flex-start; gap:.7rem; min-height:2.75rem;
+    font-size:.82rem; line-height:1.5; color:var(--ink); cursor:pointer;
+  }
+  .consent input[type=checkbox] {
+    width:1.25rem; height:1.25rem; flex:none; margin:.1rem 0 0;
+    accent-color:var(--gold); -webkit-appearance:auto; appearance:auto;
+  }
+  .legal { border-top:1px solid var(--line); padding:3.4rem 0 0; margin-top:3.8rem; }
+  .legal h2 { font-family:'Playfair Display',serif; font-size:1rem; font-weight:500; margin:1.9rem 0 .5rem; letter-spacing:0; text-transform:none; color:var(--ink); }
+  .legal p,.legal li { font-size:.84rem; line-height:1.7; color:var(--muted); }
+  .legal ul { padding-left:1.1rem; margin:.4rem 0; }
+  .legal li { margin-bottom:.3rem; }
+  .legal a { color:var(--gold); }
+  .legal .notice { background:var(--cream-deep); border:1px solid var(--line); border-radius:2px; padding:.9rem 1.1rem; }
+  .legal .notice p { margin:.25rem 0; }
+  .legal .stamp { font-size:.68rem; letter-spacing:.22em; text-transform:uppercase; color:var(--gold); margin:0; }
+
   /* ---- portrait slot ---- */
   .portrait { width:min(100% - 2.5rem, 15rem); margin:0 auto 2.6rem; }
   .portrait img { aspect-ratio:1/1; object-fit:cover; }
@@ -269,6 +291,17 @@
         <label for="f_msg">Anything you’d like Carmen to know</label>
         <textarea id="f_msg" name="message" placeholder="Your dress, the style you have in mind, the feel of the day…"></textarea>
       </div>
+      <div class="consent">
+        <p class="why">
+          Carmen uses these details to reply to you and to manage your booking. They are stored
+          securely in the UK, never sold and never shared for anyone else's marketing, and kept only
+          as long as needed &mdash; see the <a href="#privacy">privacy notice</a> below.
+        </p>
+        <label>
+          <input type="checkbox" id="f_marketing" name="marketing" />
+          <span>Happy to hear occasionally about offers and news from Hair By Carmen Amelia (optional)</span>
+        </label>
+      </div>
       <button class="send" type="submit" id="sendBtn">Send enquiry</button>
       <div class="form-msg" id="formMsg" role="status" aria-live="polite"></div>
       <p class="form-note">Carmen accepts a limited number of bridal commissions each year.</p>
@@ -369,11 +402,52 @@
   </div>
 </section>
 
+<section id="privacy" class="legal narrow">
+  <p class="stamp">Privacy notice &middot; version 2026-08</p>
+    <p>We take your privacy seriously. This notice explains what we do with your personal information when you book with us or get in touch.</p>
+    <h2>Who we are</h2>
+    <p>Hair By CA is the data controller for the information described here. That means we decide how your information is used and we are responsible for looking after it.</p>
+    <div class="notice">
+    <p>Contact: <a href="mailto:hairbycarmenamelia@gmail.com">hairbycarmenamelia@gmail.com</a></p>
+    <!-- Replace this line with: ICO registration number: ZAxxxxxxx -->
+    <p>ICO registration: in progress — this notice will be updated with the number once it is issued.</p>
+    </div>
+    <h2>What we collect</h2>
+    <p>When you book an appointment or make an enquiry, we collect your name and contact details, details of the service you have booked or asked about, your appointment history and any preferences you tell us about, notes from our conversations with you, payment and invoice records, and for weddings and events, details of the date, venue and party.</p>
+    <p>If you tell us about an allergy, a skin sensitivity or a health condition relevant to your treatment, we record it so we can look after you safely. This is health information and we treat it with extra care. You do not have to tell us, but it helps us avoid harming you.</p>
+    <h2>Why we use it</h2>
+    <p>To provide the service you have asked for. To manage your booking and send you reminders and confirmations. To keep a record of what we have done, so your next visit goes well. To take payment and keep proper business records. To reply to your enquiries.</p>
+    <p>Our lawful basis is performance of a contract with you, and our legitimate interest in running the business. Where you have told us about a health matter, we rely on your explicit consent, which you can withdraw at any time.</p>
+    <h2>Marketing</h2>
+    <p>We will only send you marketing messages if you have agreed to receive them. You can withdraw that agreement at any time — reply to any message asking us to stop, or email us. We record when you agreed and when you withdrew. Opting out of marketing will not affect your bookings.</p>
+    <h2>Who else sees it</h2>
+    <p>Your information is stored in a booking system provided to us by Novecta Limited, who host it securely on our behalf and use it only for that purpose. The data is stored in the United Kingdom.</p>
+    <p>We do not sell your information. We do not share it with anyone else except where we have to by law, or where a service provider needs it to help us operate.</p>
+    <h2>How long we keep it</h2>
+    <p>We keep your client record for as long as you remain a client and for six years afterwards, which is the period we need to keep business and tax records. Enquiries that do not lead to a booking are deleted after twelve months.</p>
+    <h2>Your rights</h2>
+    <p>You have the right to:</p>
+    <ul>
+    <li>ask for a copy of the information we hold about you</li>
+    <li>have inaccurate information corrected</li>
+    <li>ask us to delete your information where we are not required to keep it</li>
+    <li>ask us to restrict how we use it</li>
+    <li>object to us using it</li>
+    <li>receive your information in a portable format</li>
+    <li>withdraw consent at any time where we rely on consent</li>
+    </ul>
+    <p>To exercise any of these, email <a href="mailto:hairbycarmenamelia@gmail.com">hairbycarmenamelia@gmail.com</a>. We will respond within one month.</p>
+    <p>If you are unhappy with how we have handled your information, you can complain to the Information Commissioner's Office at <a href="https://ico.org.uk" target="_blank" rel="noopener">ico.org.uk</a> or on 0303 123 1113. We would rather you came to us first so we can try to put it right.</p>
+    <h2>Changes to this notice</h2>
+    <p>If we change how we use your information, we will update this notice and, where the change is significant, tell you directly.</p>
+</section>
+
 <footer>
   <img class="mark" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBUODAsLDBkSEw8VHhsgHx4bHR0hJTApISMtJB0dKjkqLTEzNjY2ICg7Pzo0PjA1NjP/2wBDAQkJCQwLDBgODhgzIh0iMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzP/wgARCAGkAaQDASIAAhEBAxEB/8QAGgABAQEBAQEBAAAAAAAAAAAAAAEEAwIFBv/EABgBAQEBAQEAAAAAAAAAAAAAAAACAQME/9oADAMBAAIQAxAAAAH9uiaqCwKgAAAWCoFgqUgKgsABYFgsBYFgAqUQAACwqOcVHSwAAAACiAAAAAAAAAALAogAAAAAAA5wp0tLCwAAFgWABYBSUCcsdmZm6Wamhn669U3AJULLAAAAAUQAA5wsvS4oiiLAoiwAAVxx258JFdeXTo3F02mZGtWZLqGXnuZvzu+nhm3tl4n0Wftc+huQpAALBQShABzijpYAEWFAlgKPHPPFe/PXTjh3Lk8e9PPrNm9/XLqzxy9YIr6l4drmjTz6GTxu8xXLvjuNcnrpMWFSkUAAAQc4o6WAAlAEoM0586mz0rK5c9aRufN38ZyvVy6ukZNY3Pm+jMc+puBp87rw53q05tNSz9vWsenxwitrn0uIXUoAAAQc4o6WAAAAz+s3OrulrHDu3MfLpq53bXWAAEoAAA8Z9bNlTcxaMu3nfvj2XGLVy5c72pesAAAABzgOlgJQSjx7yzvPVx1ZoXIAAAhWTNzvdw9amYpvayaeXz83675n06kKwDz6ABi2zNzavm7p3oLkAACK5wHSwEsKDll6+ud6B0gAAAeR83z683bpvXvzCpASjBz+n8nl0+sOvMAAADNz2/P519By63IaAAg5xUvSwAHj3xzc+7LqnQuQAAHztvxuHW/X+b9bFHo5AAAM2mZvjpz6MDQAADLqmbn0/O+hO0XIAEHOKOlgAMunHzrT0LkNAAAYPnaMni9P0/oYd3p4SnSR4Pn/AEvzf2OHXaO/IAAAAAADJ18+ud9h0gACDnFS9LIKDnz9+eddx0kAAAD4WbVi8Pq+1v8AmfS9fnouXzfo/M538vTcXl7/AKtx7e3yhoAAAAADny04+dbB0kACDnFS9LSwVDx49+Odd0dJuTh83h1/SM2jtzo3CD5Xyv0f5nyej6P3Pyn6rpHod+Xz9Xz/AK3O8PwP1n5jlf0Psflf1NzR25gAADyeeeDnw6/bc+nfkya8sVqFyABBzipeloApy8+vPOu8OkvnfRk76lViUAPz36HlFfk/t/K5eT0fsMXTB6vPt1y3j5H1+M7+Y+98TX5e/wB8yezza0ugAAOXjRJ2isZdWSK1UuQAIOcUnS6ADjLOddldJAAAAA5fn/0qK/I/oOOLj0/Qvz+npH13zrWY8f0cHk9H1dOL6vp4B1gAAAABj05+dax0kACK5wHS5QA8ZtmDnW9L0knLHYaAAAePfyp2fV59R59Kzx6on539H8rj0w/ovzP2YrcPTxAAAAAzvN53pHSAAIOcUdLAAZtPCd86MmwwdPXfN5d+PasDcAAnx+/Tle0vWAAHHsx+X0+c3h9X6pn0e7yhoADHy3ZeddNLheZN2P6EaHSQAIOcUdLAAA+ft5eOd6zx0j2z853YKwBy84Yr5n2svrj0+sz6PRxDQBMWb8zH9J5O+b9F8br1j6zj27cg08vnTv0/OXZph1fPndWqWsDcAAg5xR0sAACYd/CK9+se7cw9unRp4zbmwbgAEoCFQUAAAA+dm/Rc/LHZwbn6cPoxVHSAAAIOcVL0sAAADJ675Od7fPPtcfI96NPO/Zk6TrG4AAAlEoAAPHv507u95+2587f0mbMHrvNeuxcBoAACDnCnSwCUIKB49jH39Z+d63Htcc8G/hFeNOH6ejN43NgrAABCkLhzd+d/Q5cNlz83b0YuJ0mpqLkl3JQAAAg5wp0tLACgAAefQy+u/LnfZk61nroVPzdZFd8ezNueOmXZO9h0l836WGN0dvm/S1l57ace0zHbM0RXnvL0mDcAoAAEog5wp0tKEoAEFAlAOfHUncfvpymtN+Z33NnnP73OtnrcDTzOM7pZeWbr4cdGbw0dvW5KXKUQAFQVKAAQc4qXpYAAAgURQAABOGhm5/OpjFdidxtgye9DWf31bgVgAhQAEogKBKAQc4U6WAAILKAARQSgAAAAAAAEoCFSkKSglAAAEHOKl6WASkspFBKCFBKAAAAABKAACFgLKRYWKCFAAAHOEOl0CAoQAFBKEABQAAQAFAgAKEAAoIChKAAc4//EACoQAAIBAwIEBwEBAQEAAAAAAAECAwAREgQwEBMgQBQhIiMxMjNQQoBD/9oACAEBAAEFAv8AiAyxiuelc6ubXNFc5KDKf5ZYLWbGia9Ne7WM9cuWuXJWEtWmo3q6CgXrmj+M0gBYmlvXLvQRV2jChrGRauoObLQII/gMwUMSQuTBYlXpLAUCCKY4jnJbpIBHKKVcZZ279n872ZYvPiGB4zi8MZvHUv5Zjw0SlIuogMMWjpT5Ahh3ZbOhd6VQg6D6KVg61J+enPtVN+TRloI3zXojyklik5g4NH5g3Ktl3THOgOdxbLGF804RYkJGUfa1EmEZQwaaBVEdXF6dM6BJKtl3DHIgc3jKnMRJGYMOQ4IYbrKrBoM6AsKnGTs6pwdMwCWKtkO1cmrZn46HBWW2Q7EmwHvShQvGRL0H7VjiCSKRQi7hlRa8SleINeJAoamI0CD1gAdMg5bocW7NiC0QvuPOBVpJqWBBVrcWiRqbTvHUWq2/mgtijZr2LtipW7bRIUPIWqOK+xPBnWllvtzLdVYZdiT6olsuyTYO+ZjTNtmZeXNt42dGyTfY4qRtzPc0i4rszrlChvHtTj0qbSb7+bR+ptl2xSohlJtH4QYx7a+Sb7G1IMU2dS3DTdU8tpfnsSPej+m8fMbWoPu1pvz6GbFSbnTPlH2EtL5Puv8AT/12tR+9aX8ujUsSa074y9g4ugPq3Xpfvtan9q0Z9PEmwg9yTUrjLUT8yPsF+m6ftH0RyZSdWsHDSNaXjqnskacuPVJlFWjfz23bFIWyi4/43T+kf14TSSABirRtIw6ZkzipWxcEEcI/f1XCRMHRsH+Rsm9TF2qJnRlJPE/G6f0j+nD5qGG0vXqosJK0ctxWpkwh06YRcNYnDSvlFtSLksS2TifjdP3j+ONth0EiSxtE6sVaGUTI3v6zjImcdadsJala53f87r/KfO48ayLNpnipHaNop45OnUJjLXiC4jjw3h9N2T6D9t54YHkbRyChLqIqGtrxkdeLWpS8i1pW891jZV3mF1v6t1mCLpFybhYViOLLg6tiw8xuTfmP23m8o+IlQnZ1j0iYJ1apfOtM+Ue4/nNF5jeI92E+3UwMsnh4rJsfAh97U9cqZx1A+Euw8siyc+XKJ2kFZUoxXelHpBtPTnBgbhUxbr1clk0q2g2J1xmqGTmR9bKGAPLepXwiVLN2BBwVsl2XcRq7F20rAw7GpcNNUM3KcEMOkEMKIvwf1zw+fYyekp6JKZgg5oJErtN0OJKbSu58G1LpXQoJR1tHO9eBavBNXgWpNNLHSczoPmDFJDUeoR+DMEUA4fHY/IIOKMHUi41DgCKPlp3RjUyU9pJYvUeykBq+D0VBamYKsUpbtpWljkR1dQ/uVK+ChO1ICmMlTRNg2U4JkmTs2YKFYMtNC0UiriCQouajTBe0IuCL0j5cJ1PIUALUs3LfsSzJOjlmBuOBPNpASe2ZcgQWKPlxZsQy+9NPgqZY7skxSapEEiRNKKRMFpjzaUZ9yy5URcq9+BQEtEGkX3p6nbCHKRI+u4vwvJAzhZq08mcfD4BPNoLn3ZAYEVmU4qoXhN7k6hsq1C5pA+aQ3w4zqxeOQSpTnlvHAEmEahqZwlHzoKWPe2K0KWQE8OUuSoQ1Ow5014pIhaLiAskiI0U9W4EgDmM9KPNUt/AKg0w8hkKEy342BogEdAAHFnVK5rPVhlgWr4/hlAaIerIKBmFc61CaM1cHoLqKM8dcxzTZUoFcstQAA/j8lKwcVZ6xFYrWK1itY1aSuXehGq/8qf/EACMRAAEEAQQCAwEAAAAAAAAAAAEAAhEgEBIhMDEDQTJAUSL/2gAIAQMBAT8B+0ftnlgqCoPIeLSpC1KVK1KQoUcJ4AFORgCmpRwG4CJUYOCgYyEe8d3NgETieCcHHdjUBE20fq/lSPxQ0oiKgp1TXoWDQ0SUXTQGRFhU0CdXxj2vIfVRYJ1DRtmfFP8All7YHD6oaDqzek/5Yb+r5DhHVDT1hrJFPGdl5Rvg7CF4j6XkG9tH84bQ09YBijXQURqCA33R3TTBTxItO0YbQ09Xa4hHS5aCtJTek7ba7aGjbgSU4yc+M7ryj3f1Q0CKk1GzZr8hUQu06hqdxiMgD2nFpEVDmgJ+k5C6TUaGoKIU7Qo4wJx2jU27xKAnhAnErqxv3gFHZRaIXRRMoCETY8EyoxOyCOAipXa64DwytitKg5grSoAWrhPHKlalqWpSeM/bP2z9sr//xAAlEQABAwMEAgMBAQAAAAAAAAABAAIREiAhAxAwMTJBIkBRQhP/2gAIAQIBAT8B+0ftnkkBVBVBVDkPCTCL1DiqFSqQqFSR0qiO0DPCeAuQbPaAjY4CCc6ChuWfiDo74DeTOAg2FOY2bI2AgItndxym9IiVlt5ucfSAhESoJ4CAdm5yiJXibja4wmj3cdQdBfMqHfqlwTXB3VpEph9Wm3yNznl5gJrQ2xwpNQucMyhYbD0mW6zvS0B7tIkIWkSEw2Gx92oZctPx303y7h6dYbD5XP8AIrT8Rs/PxXi5Dgd3YbP62fqwUDO+sIctA4jZuTUtZvtaLpEXf6/LZ9hs/rYtk2PbUE0ljk52MICAntqC03Q5ExbTmdn2Gz+r3sDkA5nSGq32v9Gp/a0/kJvdYbH7Ta4wE0QN9ZsiVouzF/brDY7pN6UCcoWH5Piw5Xi5AzYZ/V0Eyw2jB2qG7ifQTA9pmENyUWPJmFp1txG5MIEFPPpARYbXBNMqnMqRMcZMKVgJokzabjgqZVOUTHC4wgUGwiaihi035aUDKcCU2TlVXF0heQQEImrpARceCIQdtGU7pN7jZ2cJpVKkBZcgIvPCWyshB6qG8hVqSUGfvCeMgFUqhUKhUjjP2z9s9/bK/8QANRAAAQICBwYFBAEFAQAAAAAAAQACESEDEBIwMUFRICIyQGFxE0KBkaEjM1BSsWJjcoCCwf/aAAgBAQAGPwL/AEg4gsz6Lgf7Lgf7Lhd7LFScPxcyt1nut6l9GqVE5/dSo2NX3Gj0X3j7L7x9l934WLD6LeoAeyxfR91ulr1vAt7/AIaGJ0C33WBoF9NkOrlvuJUgLrCB6KTrY0cs6J3wt4RGoUvwM1F58NvyoUbbDdTio4nU7MyAoiqJUYy1htQKjRuh0OCn9N/wVB8uvP2Wzd/Cg3fpNdFaebTtgwyrcm9qndkKMRLnCQTWnHbgRFS32aKLN5umiiOcg0wGblZo92jzdqoNGz4gOcwoip3ZAZiogAklNgN5ijgcxs0jmug1HUGBrtMk7+VLdfm3XmzODBiVpRaa17kIrqMa45okGDTldkA7xwUWuIIxQLc51Qq0cMCpypR8rrzFkYZlaUQ+a4RVmG8MYoUmIPEoi+3hFTe+zooCqjHVCNWhGBWlI3EaqI5ay3iK8JvCOI67IewRJxC3hyUVamGjBSFdpvGMF4g/6HKxK/uP+FAXs3BSDivtPU6N4XFDupHbls+KMPOFYyPDykTwsRpHYu/i83ZrGSnNSrm0K1ROKs0nveGh9WFR5LrkhRZCbruJXRRdhcWm8X8rwz6XdpvE2YQeOGk/nki44MVo4umbqJq6XTaQYE3j6LJ281A58gSmUes3XdnSqF073TT0uw8Ysmuj5jkGtT3+guiaheNGgvOtG745B7tJIC6AqcdpsPLyXR4Q6Sv2DUxu/So99kuOSiVDTkWu0KcPW+KHRt26o99ltE3E1DQy5EhMOovh3Tzd+lThsRTqU+i71B3Is6G+and9h422u9KoajYDBi5Bqj+tRZ6i8JTdh3+V81etcLNkaqIxW8yG0RnUHaKIwNZf5W1luiDtLuQioOEOi3Z9FNsPWuk73zdl0fLhcWhwuq8M5YVHUyQ1MzWH+hqh+t5HM7FJ3vmo97wtdgoFBwxCiMcwrPlZsFtXeVXhNxdj0F8//K+b3Tx1vbLgo4t1UWlaP2e86g1jYvz6LGLjib4dXX3ZO6i/LQbL+ilBygQYdQt5nsVg5Sa4qPhkAZ1Ft8SqIet8QqJ2ohfFxyTqV2JrwWArLdEHaKN7DWSPQQv3f0OjsQDxdNoxiUG6bYfVDS9Y3SaLtTf9HiChm2VQo8GwiVCyiyMbNyaQ5XBFQ0MrmyKOOk1DwDHuiXNs5QqpaT/kIDS/jm2a6Ugqt5YFRTnRJJuLAxKHW5PvUDnncQKPiHHB2tRcqOj/AF3jyJaOJhiEHDO6iUXFAZi5MMpVdDiogxG1EVTqa3ys3nI0n7ciH+6NHkZtqi4wUGhx+FYsiWOzuOaO4UXUkVxhRbSAFb7mkdtuHitA6BcYXGFxj2W7SgLfc09hsQUaExH6FT3XaGouOAVnz0pi7tydnzsm1BwUCoDjjJQzz5sPhMVWPIybkaQ+bDtydsYhWhwP+DUHZiqJwUXCAJ3Ty3iQizTRWmmSczSqXEcAhQ+rzypB4HfC8N2OXWqKNIZUbcBqmhtHZac+UicFEVB1D5sW5LU5lROC8UiZkxq658rAqwTvDhcoGThjU4MCAGlTRjHkgaSFk4HRGRs5FRFcT9pvyrbschpzGlIM9Vo4Yiv/AMVE0zMbRW7Pqt+Eel81mDTiai0o0UIub5lCrSjGJ1QMINHCOanJ4wOqsuk6oGExmrbnQEF/bo8Kic8kC6DtbiGdbsXNjNSPE2Sg7ibI1xK/Wj/lTEGDAc3NQf6OUH4ftWYCEaqOiyxKNp0RlUG5k4qy7jbIqJcT32LbcaMIOFQecDulW28JGCLobxzqn7KNL6MUXeg56Uxovpn/AJKhgdDXaG67UKLn2tKqNsZzKFOOzk3tsUkTGcIRTrDfpnYiV9MS/Yrc3nZuKiZnX8B1W+20NQvputjQqDt09djBQOB2ZACveMF9Nkv2ct4mldpkt/D9R+E0OoUDCkHVSc6iK8rx0W8xzfRcQWI2JuCxj2W7RH1X1KUN6NW5Rx/qet90egUAPxEpdlKk9wpsY5fZ9l9ty4Xr7blKhHqvK1bz3FSaP9VP/8QAKxABAAEDAgQGAgMBAQAAAAAAAREAITFBURAwYXEgQIGRobHB8FDR4fGA/9oACAEBAAE/If8Aw+oZY71katj0nUNE4c3hqdH3IrKj1/i8cTtXRm9tR4yi+7W9Q+1NSfQrueka/wCWqDE+9YfuwofOnQ/K9lRpH9moGGPZQiSMn8LBs1gST9Qa6Cqn7VLFYjenJzmn5OutpPa/QvRGveZVAqOVITp/Ay5/7XbBdVfaDlM5d8fD8njUiJN+ArNBmCasph4Sis38MCBNmpHylQwLWCcMtND59LX6KXPV1ipnctwdvA2FKoeIzNCaknRw+WoEKAQU4Egv44wh1pBHUvJUc/d10nBJ5xkwH9Cotz1Dsq3YeEtulVzN6IPZ4QvMEqld1DhNGBBBTGwRBF6g4OoGPCkmbBaRahKRbGOLXf191T6Yc2KALWTI6eash7h1ZWixSAEBBWCWppuxaaM5dKXGQAXMsdaGSjr5YiGIa1DA0kbNScxrZ4IBN3HXgYEdA6VA4e0NENhk28wrtA9KpoBoTjlAh0vajI0ywKYRbGk4JN+dChHWigO6tAAQGDh1DuqALNt3gYX9kU8t7I0H7h5YUdA6dajIfPNqAABAeDGsG5SQg3jTyQIsFFvbHC01j44vGzlb9KKI4MbbQySY8oK4ii4On0UL0td+b9UL0/QBWw1fiRX4kUDIJueOQhEs+GxEu35KySby/HlFe5PVpV0UbcxYRLfSjKh8axqfWgCAHbjr83LNMega/wC1I4H935aARJGmZbn+aoXBwmz5JpTK3dQF/Z8ucFqtONlfFhvR4yCFtE3J+jlueT/xrTKX6eSHp1802qXKAbAUkrjQrMY55WLNx35m2fRWpo6Hv5DojUvLVbWMu9TUXq15UW1CFdYBy0MxQ7a0Sxi8hd0std6voHK6U4qZrpovyxKNynRyBy0EhxUo/IJC20K6bnKgPXamhf0PFDtSWhAJh8jFHY+pTknNznLBNDu+5d+bCprM8IsYFOyXWWrzzb6eRsNja7ms5yigLWnLl8H1U058JuMJL+KbNR53Xke11TdC87Abir+sDlmH1DS12Ej4ARYCWi76ik+mL6xW4yX7+Rt7DzsfrWC3fgM7eT68d+otTvgzZgY6UQWhfvUic3enCNbnmAN6FT7UIfBjoc58Br73BkLE1mo6GaJLAoR66fx4ov6jvU0xWVNG8RJx9gv4/vggkOGkf1U5+qaEBMOOUwfYilLQUgBuzuoL815FPgNfc8UAiSOlA+6UchajU7PCdS93ZwtRiyqHJxC+f6Y4Xnmz05YOamKO08kZ9+sbZ+AArvnkFFdXsjd6RGEkawyHoVbdx4OtRbvUVGzi9wYk3nuVgg5IQAaeB97nLFp6Zzd5I+qQR235oxGfunMDkI6+GaTFrgK0hc4oZVy76867nPrbhq0Nh54pNn+laVOjDV9HZN80eoUD/wBBUv11TJesuEbdbnO6CFD2ec6mFHfBc7EQJpC1yD88VMh9Kh/q4IIjhpkNVMZqpADDzVdqZS/YPnrAZgdqGSTDwwXqTC7TykTLZfxRH6PHGTWzwvHP15vREnXee88iLqXemZck+A3UJNBW71c04WWguY05CiKwGaOhrj8cjc+Ld+F9Oo5NgO5aqvMZMFLcm9TgzC1a+n6OelvJCimNYdzhDoVlomNmgITDuRR6qOeRFNu9qBmrl5MVMPBtKt3cjQZWazGx7O/DeqLd66BvV8j+Ey6DEBPKev2N6zstSt0U5MxZBSaeZviUZMmE8U4JOAxhMMnByOD+iilsuTtp5Gx9LdlfuK14WYG9BCRxaD71EAmWZjwpbB3GoIV1Gv8AktdW0A0h6Og+JmLZoj1AFf8ADa/5bX/XUrO+EWoiekWvAJJJOpSrvv8ABQkPQc3DGSTUMvgFAABg8igg4aUi3ZNytVjTagiJKFJiiZGt+O66+bV9mhwcpufXQooe+Dbyay/tygl1rgL42eCJ4FCyYRNenlhSBkI0b0CkKpGFwM9Hhh02N5rCM++6VEeUNP8AOqUNmezhNwWNilY7K1LeoKm3lE7xQFieCBxKE+VHFMjKatOWgZaJvjSrIMu63fKkwSNLCNcqvB0ThrAXQ+awGAjhAZcubeSnZBBYdZEmnmgJJHiSXj5NQuj2Ty5Rvo7VAF0+xUFE4gOfLg1LV75UvX9KkoymNk/mmygc60hDg4Q34qUsQLAdaKOreVdXhdE/8WqUv6S+ZAbJh2pDFpikyCDTfg3dlqpzCYQMe9AmAxQwvBy1NjegxWCBZORAJEsHBJIlO1DOR23Js0nAOVsj/tNiGg4AGDN6URIDWlCrDl1raPuB7+bjFLR6BpQjJoFZ4auiUMcLYbMdHdIglwhuwQ2U6THcakvysdE+BMtonXM1rV5NuBJo/wAn961IO87av9JKuBV13Ay1OFo0qAafZPOpNmolu66CS2NapdnjjZPoNJWWQIiOFgF0E9P9ojcmHeon0+B/kHoIaUGO3W8Q9OCFFCTHCRAG7WB8CoBfDRQOTqv4C+43Gaaz3sKjSHq5WWNuuSeLmB7lOykISggAweAeOwHECR7q1V6Ar2QWFGU+BQAgIP4N+fgGhkG1sam9quKEk65Q1/tysD61qMZPXwYAetAw1sJr7McUtL+pU+XdGqx2ioUA6fw6CQknWmSQvdxWq3pNS1Rve9XTeDda70Rwe6pcJdCan7AGKxQd/wDyp//aAAwDAQACAAMAAAAQMMcM888sMsI8Mc8sscss8Ic880MM88888w88888888880w8988888wgUc88ss8s4gLBJIgAkU88884c8Moww0w088nTEjBhCYcEA488sAg8AAAA0AU4IDjJEr3vARhjR0IwAAA8AAAQAgdNIAiTgVDAIiIEL4gAAA+AAAAAPjDJRAAQAAAAB4TSIAAAACAAQISBAAAAEA7ycDAAhAEpAAAAyAAUA4AAAAFdYAAQgAAAAATLAAA+IAAQKAAAAS/AAAAADAAAAEMAAA+AAALDAAAAaLgBgAAAAAAAAwAAA+IMAPAAAAAllAWYDAAAAAAAXAAA+IUkXJIGAMg+Ay5BAAAABoJRBAA+Ic43cNQQAV2fqG+DIAAABAVhAA+EAA7wAAAAABlPGazAAAAAALAAAyAgAzBPAAAAF5RxRtAAAAAAsAAA+AAAH5cgAAAN4AADbDAAALkzAAA+AAAAwBDAAIRDAAI/hDAOQZAAAA+AAAASZoIAAAgEMAAAAEHg8AAAA+IAAAAsDfEAAAAQgAATt2YjAAAA+gAIMABALi5HAAABAUQ5IAIgAAA+gU8AAABoIh0SLATrhjeI88AAAQ+gQQAEgIAhEtRzACGohBQ88MIAA+IAAAEwwAAAwRjDCSAAEAAIcgIA+gAAEoAAwIAAAAAAAAgEI4gQAAA8IAIowIEAgAAAAAIAAEco0YEAAAAcAcg88Ag88AAA88Ac8g88gcggA8//EACgRAQACAgEDAwQCAwAAAAAAAAEAESAxIRBB8DBRYUBxkdGBwbHh8f/aAAgBAwEBPxD6rb6vb1AXRPinxRDZ6m3oguodzKNefmPwl/CX8CCO0u3+5V15/cUejt6Fu4k4Iq7moLQiU1DS4lPU90S8kSs9s6OWWy1X0Y8OyDTcVqxRxHoePvK2qCmpwfPKiJw5bZd5lkFGyIGzT6AjXSoA9oKNkQPHnnbLbGxnayFV8CNNc9EaDUd040MHfHbEyO8CM7cOa/xk7KYlNYbYC3mLmsb205jEqRjvFU3BhtgItt4ihFa6blK+3ovOHbDhk5mDl042+04+7Epp9DnTDbB8/npaMSmut1faUW6cSeFiu3vkbu8Sp+mG2D5/PRQh3w5qFxyv4IlWyvekhbjfobfj/OG2Bzn0sWzhj2+Z8cakdw3pnpeG2HIrpS41BOQ61095aZtefO2G2D5qHm/eIBWo1eAs92Ao2Sj7sRGnBU1NuIuxhtjsefP76X6seUqRiV1AdsEFzZHmJXQD3iK5g7xW3htjU1KHiOhBJfp2KlMLVRUUef8AcdshBT58/uJTTE0NRFR6NiJUU7gA58+P3FVtx2yGuScHzyoiPMIhAHeCS8grnkiP2J2BNh8/3LMtsxrUBwYs10Q0JYbICrO/R03CDxqWCiAxx58qKue3ojJezz+o+yVduomiC7zuPP4j7PR29MRqXl/Ll/GKYt6e31e31e31e0//xAAqEQEAAgAEAwgDAQEAAAAAAAABABEgITHwEEFhMFFxgZGx0eFAwfGhUP/aAAgBAgEBPxD8rV+Xq7R1DOvOvBNHtNXYgLYl0G/D5nOb8j5gTn6VK976s8b1Yh5/v3m4r6m42e0HJ2OrsK8jfzEV/b68oAogjpGokVgxKOkSgvENt1EVbfMESzHrxutn8hZnWV4AQTRiWVKggpWAhnwupyM2WpcDIzM3u/eCJZi1Yr8m+nzK3WAKYEp1NHsNUJpLJHOAKYLQ76/Pri1YaGU3N88VrVYGpR/s3COfSzpBLwqk5jfTDqwujuvtwrU5Q4ZRgrPOxUUbd5RWWYNWBpkgyvDSV5zJcO4Jai8NwSwre7wasC5G+X7gUUYbmGjwUC2Ow8+xNnX+YNWDMDw/biFeJHfCeQc/aZ+FEJZ2GUO8nBqwG3kcKEDSALOOad8tfc4Z7yEqQzOXLCtR0ayg2XPl7YNWA/b2OBAvLBl/OXhl3WgAEuSVUoXhRw9Hr7YNWBy27vrHqusa5iI7k6sINNGKhtuPOhvNMGrBkR3ln88EGrhv2V5wonhKVJ88ezw/uDVgOruj0d0HWplgzwOjlM8ABTM/CgATAS9zynMWBtXfNwasOn30+IoZseMMqVpQrNOLGhcdLVNQyQbODZqsgNnAVKwasNxcoU6wzV5RKzs69spl1jQsSxv+YdWINxvp8QAsg1C+PWALexpywgKyJQb6/EAKMOrEglMrYz+/eALOENG2UQNYkoMmCdBlbNi5NHv9e8rYtWNBKYt2b+feC6wA0gxLzlGjE5nLgaEImesQtscjPQ/z79oGNq7EIrT+fv3lmp6Z/cv5wrXgnqxHLfrOX35/BA23fY6uz1Qie/fnK7CV2EAc/wBe0Azrs9X5er/rWqf/xAArEAEAAQIEBAYDAQEBAAAAAAABEQAhMUFRYRAwcYEgkaGxwdFA4fDxUGD/2gAIAQEAAT8Q5D+NPOfBPEqfxSnwT+W0VP8AwJ/Dcfzo8cfgPF/6Tj+ODJDVRTkT9Bn2qX30qf4ZW4/7vUfr6pbCnv8Awr0Yz+O/iYftC69qgXjVw8saw7OYX+6B91JB86y39Z9Kg3HpP71JfsBRSx7ZdJMHo0qXfYXP3UMNID9qT0EvsUDbRPcUCEmCMn4byo5GzgnL30qcO4PPe+qaLKdd3jFqVO5XpFeZqXefJQEATRvXUEKfpSQ0Kw/zeoQP/hk0BJphfO5RJ6zX4L+BaVHALq2KWzHAP+PQq0Jcqd0PlqeBGL/4eEmQNoowN8Bg8BwhSrA1ihmWgEXeIoQAREkRx8KhbxCSlRWdvH1SooMz/Bo6VrB72X4DzY4SmvvkfimKP41p0roGD2Rl4BVwTo8SMDAOyVuv7XBwrh8VIMKBkqt5bQVqMiTF5jtwOOHB+w5Cn4Las9nMq7HNPS+qACT0685x5wz8b4Gp9qFlhjN8/wBv8oeA9MV1dXwvABbQjPD+3qWJ5w6PC2khSu1E4YEQSCWOFmvRNmY6UzjxkSIk+e1SjEAgK7+EewDNzI9JtGJUcbwKU6mzxnSlj7A+ab786P3T9CqMcua482Xq0I6D7pwJ4Os7nagQgIAIApREACVcqb5FJXTa0fupyG3q869+Fs8Kmz6oXWfSpQQIHuy4JONSufGKlzfBArUVzZx0mmAr3CqSXmG8CaUKMcS5SmfAVJPB0acFiXmIXyU/IX+GZ7eythZD4rmONTy4g9mfBob0LgiDtIzdqAAAAMA4LBlsIJ3M6kYXkjIlzXY86fE+CF3ODDbpvQE74AYaQREEcRqIALBgHM0VJDDo5VGqGVFHvE+c0GAQBgBwxBhWDFrUq7dmgNXON6ESS41EiVJ4r6pCiOMjUKKYTZHFaPgPGnL64FozVXFCSOO496MsCAMA8D8EpWIa7delSCERTmXz+FIjmIL7U0xDFJdf7KiEkcUxeri8S3F9oNWzTJBXXFnQAgokTP8AEXyx57Ucjf4fT+wrDHxLFZrzWElGSl6UZhWlikbp+qcJOrRALjqHrhQFzzJPHZRcAwnXwtlJwxPmUR2XfyJi/iEVi85fpo+ta7Ry1AVQDFakNxP5NMymo27AxocU18PlRQCZCKvWNDvRL1Cl6AXgwfigHDhAIJ2ZdeWJYEI4JSWS728fSigYeiMT8JAMtBqqV2TE1ZHdoOU7hD12KXZaZ+daihavdO1AAAAMA8Y9QJQyadd6IUUZbjBj2cuzhMtYx7ilW4gNL+jkviz454N3f9FNB8tTgdjlJBAStYdj2j7qcTm7nIoI5LEoBJlm8z5q2WHLjgiU0cQ709gQh0FnkPIJzLPVyp5V19ov78u9d7u/SpO7Q9fPVz5Ubk90H6mtyl6HLKuQ72R5UGOQ9bP0v+ANK7GfuhKXJ7+M+VqUPNlSkqyt11ogpN32/ccuT8w8ylXFomEhy0QSiE1KL3eMbr9PpQiCXHB58R49z/1rVgJ658qJ3Fe1Y+aKTryAe/14kTyRZmuJ5e9OXISOp+CDvEr+NKfPF1C3OBlgE0qvxJflzScJ8/PCeqfoHhzPBGu1SXHJu1cyX8y58nb8ExuPaGzR09HcL+N8e80g72qXSLu8v+ho4ABovY8JIQAez3aCgiIwjlQOI8wcHz9/wdRlx1xrrZupfxvju/mr0OjDseCRm+Hjn/8AkR8cAXN+aEfHgR2HJoGNHfBYOS/RB3qMcHHrn6+9SqRho9HB0FnmjJJhxSRNbVc9d9JTxvDHw37g+lX+ApvrA3QJe3r44QmqfU+eADDZg6lz58F0mIjGD8sFYoVxqrvrUMJaPofvtSy1gIGDcx9I8uYxUDvVyPOiMZ7rLeCIG/6nOuHcrHdV9eDQyMiYmm2SWQdpMKeYiyU4BI057r+KGkg7a59d6ZVhoMGsUikgTZ43FexPy+XAjKQhNStBwHUyfKKxADhqZnlNOHJCtRw5UunaRoPlSQYO851JYMrJ9OtT+ZpD2cbC0L7UYciPCqz+LejgdYEKzKC2F11bj2PfkI0JERhmHzU0BtelzzHb54QDuJDN8verXBdxwOxHGxln7PkVEXq+Ut5lz5O3LUwJS9GiUEMrtkeD0b4owPE9fHY+sPSrNIfXwAcux7CPjkSwBxMRyTcp0cjcyx1PrKkwxgyaIwQCbH9aVKDcm5xd82Dt4Ahr9oLnrU5uQ5mlHNR6xg+fvwgnYV33VLHWgACAIDkY0WGhB4HK7HqeN8a2ePmUo3x5nCOW1zCJZWo5NEA5RYdGXtUNTxzBomZRdRrECaOZtj4ROQXcz9feoZ0jOi5FgQ2audO+RmC+ucu+PX9c4Ijj5I0g7Ie1ud7UW9EtibTse1KrAYe0P3QYMWlg6YvWo8Oah7NCTBt+ypIOuED91d/WTeM7VF4ocre8Y+ntziazX0pB0GvL987eJPSppFuso+znY5+W+1XDAR1br2OAxhXqpBouAXY0AEFjQtQNSEJqU4sqE6mT5Viqg9dTypQZAR2eagTAHdoEPBHVvzw/NOJ9loCaxJ0eCiKACVWIq9H4gb8pI5ABneB3farzoAurm+c+OMlj3zD09qmpFr8d2Hyc1aednY9avbKOhY8byM4Y6D9NCcUdlt6cIWpNneA9P6Kt9M0XzUzAIFSmTLcuTtyDDAVOQUxe/C5OA7F+RAJdLpXKWNqKwPVMHzjkkyBmztLnU0qJKDELExOGtQBUZMyMV8ysaZDKG7Frd2jFyeeZFsO1j6VIy1b+sThneuZdMGZKj1K0oRIvJvSkiM1BBgBlHI1YGOR+32aNJcN3g9DkYUdiLA0m/vNTvQOMhFs+8eQxNVcRhEwRyTWrsVDCgIImFyxnMmlRE2qGrmB1VioGuddy+q8h5CCIkjZKvohLriPSSsLiDbblR5gwMXoUvF/AwDIKIQZc8XkeRhSIAEjBTH1eGJDCCx2Tco/Ayiz4oQpUkwUYfU4FGAe0mDwNAXllOT5oD0jjkbD8GRq2HzefZqM9iplDg4HAKxKYmgQusogxhhrSC+IHFpMBPhwO/Nk84re+th00paqKiX8GdFbQZnkyzj08UikELLhNNUlZJzvM+ALYR7OMyrqNqs44xLneXwYeBEkJ0pMysvnzfz1qfA0CxYQa+9NM9CFvtSl26s9Lyt50ZcBAGRyTkGHIQmpWLgg7Xpbyq2QC+pmU0AkMOzJ60pZaYkZ9Ik3miFMnNz+n5ZTpAjGc3WCY6vAwkbIRf5GlyFhsjDzx5LRyQRZvx5xTR3zbqd+F8Ustkj98C3llX+xqfm/kBb6OeHX8VjtGWUcW7BfDLegZecHRMmp7QSLjqaMjbTg+JffHwVYRmw8ze7f2oAAAAgDLkvLlgNCZL7DTGYMr/MnCWTiUmY6Z1KqECZGbtl6FP8aaoC5Ef7h+ITMs3NyDV2p0VyEhHMTJpBISR1oqFjC6ugP80pjLmUaz8GRQCgymRSJpvjEOffFqwTXfnxymjlQ/FCVKluQxl90xww/KbcHX+tSJmB6xUSMQjSOATDiOyGwz52pIY/BZmGMmYxw3cY7lPeFLQLb7xo50dDBJnwUBVALq5VLUUk5fxTucEJ/MvB5LzLshGRxWpQQAZyvqo8BguI69OL55Ym6wDrShAIcHZsWG1SsAu8Og1bFjPSm9gFk+pk82KVwSEEt1A0CSsLONBxopiskqNdoptHM2wC7tE0SuczdGV2vkVMErBU03nCLcm1bcTInce3MeafFVSeKoBm2Q/sqVczsu41OBapZKw2nTaoljG4Gcsi9EMAUdSbfRrwE8IEoZNqaeqBvo7OO1YNY9fEopAqt0MYOE3cM3CdGiRc4STcZ1PUZ1qMJV0RidMj1rPqGxYwfT04SsBJUGK50eAUqYCmL4gt9BSLSJx1fTjPKedGKTETEdSjU1BySt9KKXTCWeulCAREcEz4LIhgBLUMuBUO5IwMvb1oCNgQbqxi4E8FgubtYrftSFIxTGgf3qVdhX4MBBgaHgd0F5e5Q8gpCbDqMzgcAFzCG67MnSlnWUU3MMm1sKG5UuSdNOBlR1p0CrFXcyrvq0YIGB9XV5zRzgCAjZHOlgBv8AB9U+Mhm1jppUSQ42ntrxnmoJNJ65PcrHeQEnOxZW1+CRxkQTaJaiObIcmT7dwpHsZHqk/Pgj5HCgi4Q3uuNH1YBB6zH97cEgElJMO3BQN4pBTJhZxgdDOm+aW9CfRSBj44nQ0Oe8meM+F0Ulg0ClwgYF6X1ShGYpHSfuoA9NQdnChACI4IycWhaGRBRoFbCMEaAhAAG3gjDNCPbjH/7rvbGsHIfoDFqcRnD2HAoMjMtkdXOjJgwAgOQcho8efLt65KUO9CA+lrF/a0+zagQf2FhQLGtWDzKw5Oil60ZPTA1M4cFDFDrXqZGlY1E6ae6Y+WNQXZb7m9Cl/nQdb3ofP9h82i2iYj/jwpaAkpm4s/pWTjQeooqNywfUpZwnUag9gv3X+8/dK4defuicuahRabk1Th92H0q96wEvm8uOU/8AVf8A1T/yDmwcyf8Aln5T4nlFPiz4/wD/2Q==" alt="" />
   <p class="tag">Elevated Bridal Hair Artistry</p>
   <p class="contact">
     <a href="#enquire">Make an enquiry</a><br />
+    <a href="#privacy">Privacy notice</a><br />
     <a href="https://www.instagram.com/hairbycarmenamelia/" rel="noopener">@hairbycarmenamelia</a>
   </p>
 </footer>
@@ -384,6 +458,9 @@
   var SUPABASE_URL = "https://cmlpxewhmpffathsecqm.supabase.co";
   var SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNtbHB4ZXdobXBmZmF0aHNlY3FtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODA5ODgyOTksImV4cCI6MjA5NjU2NDI5OX0.i-S21XbtBEva0AF9JvuOhPP5ar08amjRGUJx7PLpAjE";
   var sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+  // Keep in step with the notice printed on this page and with the app's
+  // PRIVACY_NOTICE_VERSION. Both stamp the same string onto the record.
+  var PRIVACY_NOTICE_VERSION = "2026-08";
 
   var form = document.getElementById("enquiryForm");
   var btn  = document.getElementById("sendBtn");
@@ -405,6 +482,8 @@
     var date  = document.getElementById("f_date").value || null;
     var party = document.getElementById("f_party").value;
     var body  = document.getElementById("f_msg").value.trim();
+    // Opt-in only: the box starts unticked and nothing is inferred from silence.
+    var marketing = document.getElementById("f_marketing").checked;
 
     btn.disabled = true;
     btn.textContent = "Sending…";
@@ -425,7 +504,13 @@
         venue: document.getElementById("f_venue").value.trim() || null,
         party_size: party ? parseInt(party, 10) : null,
         status: "new",
-        responded: false
+        responded: false,
+        // Stamped with the version of the notice shown above the button, so a
+        // record can always be tied to the wording the bride actually saw.
+        privacy_notice_version: PRIVACY_NOTICE_VERSION,
+        privacy_notice_accepted_at: new Date().toISOString(),
+        marketing_consent: marketing,
+        marketing_consent_at: marketing ? new Date().toISOString() : null
       });
       if (error) throw error;
 
